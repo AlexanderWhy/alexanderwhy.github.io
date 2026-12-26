@@ -9,7 +9,7 @@
   --line-strong: #cfd8e4;
   --primary: #183a68;
   --primary-strong: #0f2747;
-  --accent: #c46233;
+  --accent: #b25326;
   --accent-soft: #fdf2ec;
   --tag-bg: #eef2f7;
   --shadow-xs: 0 1px 2px rgba(17, 28, 45, .04);
@@ -499,6 +499,29 @@ summary { color: var(--primary); cursor: pointer; font-weight: 600; font-size: .
 }
 .contact dd { margin: 0; color: var(--ink); }
 .contact .inline-links { display: flex; flex-wrap: wrap; gap: .5rem 1.15rem; }
+.email-row { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .24rem .6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: .78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color .2s ease, border-color .2s ease, background-color .2s ease;
+}
+.copy-btn svg { width: .85rem; height: .85rem; }
+.copy-btn:hover { color: var(--ink); border-color: var(--line-strong); background: var(--surface); }
+.copy-btn.is-copied {
+  color: var(--primary);
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--line));
+  background: var(--surface);
+}
 
 .todo { color: var(--muted); font-style: italic; }
 
@@ -556,4 +579,30 @@ main > .intro, main > .page-head { animation: soft-enter .45s ease both; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+}
+
+/* Print */
+@media print {
+  @page { margin: 1.4cm; }
+  body {
+    background: #ffffff !important;
+    color: #1a1a1a !important;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .site-header, .site-footer, .btn, .theme-toggle, .skip, .copy-btn, .note-box { display: none !important; }
+  .wrap { width: 100%; margin: 0; }
+  main { padding: 0; }
+  .page-head { margin-bottom: 1.25rem; padding-bottom: .75rem; border-color: #d0d5dd; }
+  h1 { font-size: 20pt; color: #000000; }
+  h2 { font-size: 13pt; margin-bottom: .65rem; break-after: avoid; color: #000000; }
+  h2::after { background: #d0d5dd; }
+  section { margin-top: 1.35rem; }
+  .intro, .card, .contact, .edu-logo { box-shadow: none !important; background: #ffffff !important; border-color: #d0d5dd !important; }
+  .entry { padding: .65rem 0; border-color: #e2e6ec; break-inside: avoid; }
+  .edu-logo { width: 2.6rem; height: 2.6rem; padding: .22rem; border-radius: .45rem; }
+  .tag { background: #f3f5f8 !important; border-color: #d0d5dd !important; color: #1a1a1a !important; }
+  a { color: #111c2d !important; text-decoration: none; }
 }
