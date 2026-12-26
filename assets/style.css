@@ -112,6 +112,38 @@ section { margin-top: 3rem; }
 .entry .when, .meta { color: var(--muted); font-size: .91rem; }
 .entry .when { padding-top: .12rem; font-weight: 700; }
 .entry h3 { margin-bottom: .22rem; }
+.entry--edu { align-items: center; }
+.entry--edu .when { padding-top: 0; }
+.edu-item { display: flex; align-items: center; gap: 1.15rem; }
+.edu-logo {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 3.65rem;
+  height: 3.65rem;
+  padding: .38rem;
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(19, 39, 67, .07);
+  text-decoration: none;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.edu-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.edu-logo--bocconi img { transform: scale(.94); }
+.entry--edu:hover .edu-logo, .edu-logo:focus-visible {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
+}
+.edu-logo:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[data-theme="dark"] .edu-logo {
+  background: #f5f8fc;
+  border-color: color-mix(in srgb, var(--line) 65%, rgba(255, 255, 255, .28));
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .28);
+}
+.edu-body { min-width: 0; }
+.edu-body .meta { margin: 0; line-height: 1.5; }
 .plain { padding-left: 1.2rem; }
 .paper { position: relative; margin: 1rem 0; padding: 1.45rem 1.55rem; border: 1px solid var(--line); border-radius: .85rem; background: var(--surface); box-shadow: var(--shadow-sm); transition: transform .25s, border-color .25s, box-shadow .25s; }
 .paper:hover { border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); transform: translateY(-4px); box-shadow: var(--shadow); }
@@ -138,6 +170,9 @@ summary { color: var(--primary); cursor: pointer; font-weight: 700; }
   .intro { grid-template-columns: 1fr; gap: 1.8rem; padding: 1.25rem; }
   .portrait { width: 9.5rem; }
   .entry, .contact { grid-template-columns: 1fr; gap: .25rem; }
+  .entry--edu { gap: .55rem; }
+  .edu-item { align-items: flex-start; gap: .9rem; }
+  .edu-logo { width: 3.15rem; height: 3.15rem; padding: .32rem; border-radius: .7rem; }
   h1 { font-size: 3.35rem; }
   h2 { margin-top: 3.5rem; }
 }
